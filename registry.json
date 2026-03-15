@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "updated_at": "2026-03-15T00:00:00Z",
+  "servers": [
+    {
+      "name": "Filesystem",
+      "slug": "filesystem",
+      "description": "Read, write, and manage files on the local filesystem with configurable access controls.",
+      "author": "Anthropic",
+      "tags": ["files", "storage", "official"],
+      "serverType": "stdio",
+      "config": {
+        "command": "npx",
+        "args": ["-y", "@modelcontextprotocol/server-filesystem", "/path/to/allowed/dir"]
+      }
+    },
+    {
+      "name": "Memory",
+      "slug": "memory",
+      "description": "Knowledge graph-based persistent memory for maintaining context across sessions.",
+      "author": "Anthropic",
+      "tags": ["memory", "knowledge-graph", "official"],
+      "serverType": "stdio",
+      "config": {
+        "command": "npx",
+        "args": ["-y", "@modelcontextprotocol/server-memory"]
+      }
+    },
+    {
+      "name": "Brave Search",
+      "slug": "brave-search",
+      "description": "Web and local search using the Brave Search API.",
+      "author": "Anthropic",
+      "tags": ["search", "web", "official"],
+      "serverType": "stdio",
+      "config": {
+        "command": "npx",
+        "args": ["-y", "@modelcontextprotocol/server-brave-search"],
+        "env": {
+          "BRAVE_API_KEY": ""
+        }
+      }
+    },
+    {
+      "name": "GitHub",
+      "slug": "github",
+      "description": "Interact with GitHub repositories, issues, pull requests, and more.",
+      "author": "Anthropic",
+      "tags": ["github", "git", "official"],
+      "serverType": "stdio",
+      "config": {
+        "command": "npx",
+        "args": ["-y", "@modelcontextprotocol/server-github"],
+        "env": {
+          "GITHUB_PERSONAL_ACCESS_TOKEN": ""
+        }
+      }
+    },
+    {
+      "name": "PostgreSQL",
+      "slug": "postgres",
+      "description": "Query and inspect PostgreSQL databases with read-only access by default.",
+      "author": "Anthropic",
+      "tags": ["database", "sql", "postgres", "official"],
+      "serverType": "stdio",
+      "config": {
+        "command": "npx",
+        "args": ["-y", "@modelcontextprotocol/server-postgres", "postgresql://localhost/mydb"]
+      }
+    }
+  ]
+}

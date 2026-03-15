@@ -1,0 +1,28 @@
+name: Validate Registry
+
+on:
+  push:
+    branches: [main]
+    paths: ["registry.json"]
+  pull_request:
+    paths: ["registry.json"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate JSON
+        run: python3 -c "import json; data = json.load(open('registry.json')); assert 'servers' in data; print(f'Valid: {len(data[\"servers\"])} servers')"
+      - name: Check required fields
+        run: |
+          python3 -c "
+          import json
+          data = json.load(open('registry.json'))
+          required = ['name', 'slug', 'description', 'serverType', 'config']
+          for i, s in enumerate(data['servers']):
+              for field in required:
+                  assert field in s, f'Server {i} missing {field}'
+              assert s['serverType'] in ('stdio', 'sse', 'http'), f'Server {i} invalid serverType'
+          print('All servers valid')
+          "
